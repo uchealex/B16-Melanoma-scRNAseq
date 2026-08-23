@@ -1,0 +1,29 @@
+# R
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# R package/environment files
+renv/library/
+renv/staging/
+renv/local/
+
+# Raw sequencing data
+data/raw_10x/
+*.mtx
+*.mtx.gz
+*.h5
+*.h5ad
+
+# Generated analysis outputs
+results/*.rds
+results/*.RData
+
+# OS/editor
+.DS_Store
+*.swp
+*.swo
+
+# Keep repository structure
+!figures/.gitkeep

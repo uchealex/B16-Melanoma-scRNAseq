@@ -1,0 +1,4 @@
+{
+  "project": "B16MelanomaScRNAseq",
+  "note": "Placeholder environment manifest. Run renv::init() and renv::snapshot() locally after installing the packages to create a machine-specific lockfile."
+}

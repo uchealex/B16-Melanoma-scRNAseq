@@ -1,0 +1,9 @@
+Package: B16MelanomaScRNAseq
+Type: Project
+Title: Single-Cell RNA-seq Analysis of a B16 Melanoma Dataset
+Version: 1.0.0
+Authors@R: person("Uchenna", "Anyaegbunam", role = c("aut", "cre"))
+Description: Reproducible Seurat workflow for QC, normalization, clustering,
+    annotation, marker identification, and differential expression in a
+    murine B16 melanoma single-cell RNA-seq dataset.
+License: MIT
