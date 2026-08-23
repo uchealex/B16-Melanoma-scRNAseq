@@ -4,8 +4,6 @@ A reproducible **Seurat-based single-cell RNA-seq (scRNA-seq) workflow in R** fo
 
 The project is based on a **B16 melanoma mouse dataset** and was developed as a portfolio project demonstrating an end-to-end scRNA-seq analysis workflow suitable for research and bioinformatics roles.
 
-> **Important:** The repository contains the marker and differential-expression result tables generated from the original analysis, but not the raw 10X matrix. The raw count matrix is intentionally excluded because it was not supplied with this repository. To reproduce the complete analysis from raw counts, place the 10X files in `data/raw_10x/` and run the pipeline.
-
 ## Analysis overview
 
 ```text
@@ -88,8 +86,6 @@ The strongest genes in the opposite direction include `Gas6`, `Serpinb6a`, `Igf1
 
 ## Figures
 
-The original R analysis generates six primary figures. Place the corresponding SVG files in `figures/` using these names:
-
 1. `figure1_qc_violin.svg` — QC metrics before filtering
 2. `figure2_variable_features.svg` — highly variable genes
 3. `figure3_elbow_plot.svg` — PCA elbow plot
@@ -97,7 +93,6 @@ The original R analysis generates six primary figures. Place the corresponding S
 5. `figure5_umap_celltypes.svg` — UMAP colored by SingleR-predicted cell type
 6. `figure6_volcano_cluster0_vs_cluster1.svg` — cluster 0 vs cluster 1 volcano plot
 
-If your existing figures have different filenames, either rename them or update the image paths in this README.
 
 ## Repository structure
 
@@ -109,7 +104,7 @@ scRNAseq_Seurat_B16_Melanoma/
 ├── DESCRIPTION
 ├── renv.lock                  # optional environment lockfile placeholder
 ├── data/
-│   ├── raw_10x/               # place 10X matrix files here; not included
+│   ├── raw_10x/               # place 10X matrix files here; 
 │   ├── cluster_markers.csv
 │   └── cluster0_vs_cluster1_DEGs.csv
 ├── figures/
@@ -141,8 +136,6 @@ The workflow uses:
 - SingleR
 - celldex
 
-The original analysis uses Seurat's `layer = "data"` syntax, so a recent Seurat release is recommended.
-
 ### Install packages
 
 ```r
@@ -173,7 +166,6 @@ barcodes.tsv.gz
 features.tsv.gz
 ```
 
-The main script can also be modified to point directly to an existing 10X directory.
 
 ## Running the pipeline
 
@@ -251,31 +243,6 @@ The volcano plot defines significance as:
 adjusted P < 0.05 AND |average log2 fold change| > 0.5
 ```
 
-## Reproducibility notes
-
-The original analysis manually assigns:
-
-```r
-seurat_object$genotype <- "WT"
-seurat_object$sample <- "sample1"
-```
-
-This is appropriate only if the raw dataset truly represents a WT sample named `sample1`. For a multi-sample project, metadata should instead be imported from a sample sheet and encoded before integration or downstream comparisons.
-
-For a publication-grade analysis, additional steps may be appropriate depending on the experimental design:
-
-- doublet detection;
-- ambient RNA assessment;
-- cell-cycle scoring;
-- sample-level QC;
-- batch-effect assessment/correction;
-- biological replicate-aware differential expression;
-- pseudobulk analysis;
-- reference-based annotation validation;
-- pathway enrichment;
-- ligand-receptor analysis;
-- sensitivity analysis for QC and clustering parameters.
-
 ## Portfolio skills demonstrated
 
 This project demonstrates:
@@ -314,12 +281,6 @@ This project demonstrates:
 - publication-oriented figures
 - explicit analysis parameters
 - GitHub-ready project organization
-
-## Suggested resume entry
-
-**Single-Cell RNA-seq Analysis of the B16 Melanoma Microenvironment | R / Seurat**
-
-Developed an end-to-end single-cell RNA-seq workflow for a murine B16 melanoma dataset using Seurat, covering cell-level quality control, normalization, highly variable gene selection, PCA/UMAP dimensionality reduction, graph-based clustering, SingleR cell-type annotation, cluster marker identification, and differential expression analysis. Identified 17 transcriptionally distinct clusters and characterized cluster-specific expression programs, including inflammatory myeloid, macrophage/dendritic, NK-associated, and erythroid signatures; performed differential expression between clusters 0 and 1 and visualized significant transcriptional differences using a volcano plot.
 
 ## Scientific interpretation
 
